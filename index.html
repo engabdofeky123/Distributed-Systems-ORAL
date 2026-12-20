@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed Systems – Oral Exam Quiz</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1b2236;--mute:#667089;--line:#e2e6f0;--brand:#4f46e5;--brand2:#7c3aed;--ok:#16a34a;--okbg:#e8f8ee;--bad:#dc2626;--badbg:#fdecec;--warn:#f59e0b}
+body.dark{--bg:#0f1424;--card:#171e33;--ink:#e8ecf8;--mute:#93a0c0;--line:#2a3352;--okbg:#10301e;--badbg:#3a1618}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:28px 20px 70px}
+.wrap{max-width:920px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.icon-btn{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:1rem}
+main{margin-top:-48px;padding:0 16px 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(20,30,60,.07);margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem;font-weight:600;display:flex;gap:6px;align-items:center}
+.tab small{font-weight:500;color:var(--mute)}
+.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab.active small{color:#e0e0ff}
+.title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.title h2{margin:0;font-size:1.25rem}
+.stats{display:flex;gap:14px;font-weight:600;font-size:.95rem;flex-wrap:wrap}
+.stats .ok{color:var(--ok)}.stats .bad{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600}
+.btn:hover{border-color:var(--brand)}
+.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;border-left:5px solid var(--line)}
+.q.right{border-left-color:var(--ok)}.q.wrong{border-left-color:var(--bad)}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:.78rem;color:var(--mute);font-weight:700;flex-wrap:wrap}
+.badge{padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.badge.exam{background:#fff4d6;color:#8a5a00;border-color:#f3d98b}
+body.dark .badge.exam{background:#3a2e0e;color:#ffd98a;border-color:#6b5316}
+.qt{font-size:1.05rem;font-weight:600;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 14px;border-radius:12px;cursor:pointer;font-size:.98rem;font-weight:600;font-family:inherit;transition:.12s}
+.opts.tf .opt{text-align:center}
+.opt:hover:not(:disabled){border-color:var(--brand);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.incorrect{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.95rem;animation:in .25s}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb b.v{display:block;font-size:1.05rem;margin-bottom:3px}
+.fb.ok b.v{color:var(--ok)}.fb.no b.v{color:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.final{text-align:center;padding:22px}
+.final h3{margin:0 0 6px;font-size:1.3rem}
+.empty{text-align:center;color:var(--mute);padding:30px}
+@media(max-width:520px){.opts.tf{grid-template-columns:1fr 1fr}header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1>🎓 Distributed Systems – Oral Exam Quiz</h1><p>Lectures 07–14 · True/False &amp; MCQ · questions marked ⭐ are from last year's oral exam</p></div>
+  <button class="icon-btn" id="theme" title="Dark / light">🌙</button>
+</div></header>
+<main><div class="wrap">
+  <div class="panel"><div class="tabs" id="tabs"></div></div>
+  <div class="panel">
+    <div class="title"><h2 id="ltitle"></h2>
+      <div class="stats"><span id="sdone"></span><span class="ok" id="sok"></span><span class="bad" id="sbad"></span></div></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="tools">
+      <button class="btn" id="fExam">⭐ Last year's exam only</button>
+      <button class="btn" id="fType">All types</button>
+      <button class="btn" id="fTodo">Unanswered only</button>
+      <button class="btn" id="shuf">🔀 Shuffle</button>
+      <button class="btn" id="reset">↺ Reset this lecture</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</div></main>
+<script>
+// T(question, answer(true/false), explanation, fromExam)   M(question, [options], correctIndex, explanation)
+const T=(q,a,e,x)=>({t:'tf',q,a,e,x:!!x});
+const M=(q,o,a,e)=>({t:'mcq',q,o,a,e,x:false});
+
+const LECTURES=[
+{id:7,title:"Big Data",icon:"📊",qs:[
+T("Big Data refers to data so huge and complex that traditional data management technologies cannot store or process it effectively.",true,"This is the core definition of Big Data: the scale and complexity exceed what traditional tools can handle."),
+T("Volume is the characteristic that determines whether a dataset is classified as Big Data.",true,"Volume (the magnitude of the data) is the V that decides if data is 'big'."),
+T("Velocity describes the different formats and types of data.",false,"That is Variety. Velocity is the speed at which data is generated, collected and processed."),
+T("Variety refers to structured, semi-structured and unstructured data types.",true,"Variety = the different formats/types of data."),
+T("One zettabyte equals 10^15 bytes.",false,"1 ZB = 10^21 bytes = 1,000 exabytes."),
+T("Structured data lives in fixed fields within a record and is bound by a rigid schema.",true,"Typical examples: RDBMS tables (Oracle, MySQL), CSV, spreadsheets."),
+T("JSON and XML are examples of unstructured data.",false,"They are semi-structured: no rigid schema, but they use tags / key-value pairs to organise data."),
+T("Semi-structured data is commonly called NoSQL data and is not bound by a rigid rows-and-columns schema.",true,"Semi-structured data (XML, JSON, YAML, logs, emails) uses tags or key-value pairs instead of a fixed schema."),
+T("Unstructured data is sometimes called 'dark data' because it cannot be analysed without proper tools.",true,"Photos, videos, audio and free text have no definite schema, so special tools are needed to analyse them."),
+T("YAML uses braces and commas like JSON, and tabs for indentation.",false,"YAML relies on indentation with spaces (tabs are NOT allowed), 'key: value' pairs, dashes for lists and # for comments."),
+T("XML is self-descriptive and has formal schema standards, but it is verbose.",true,"XML's tags and attributes make it self-descriptive, but they also make files large."),
+T("A DBMS offers more than a file system: SQL queries, security, backup and recovery.",true,"A file system only organises files in directories (read/write/naming); a DBMS manages related data with many extra services."),
+T("In a Distributed File System, data blocks are replicated across nodes/racks to provide fault tolerance.",true,"DFS works with Distribution (split blocks across nodes for parallelism) and Replication (copies for fault tolerance and concurrency)."),
+T("Replication in a DFS makes frequent updates easy to maintain across replicas.",false,"Replication makes frequent updates HARD to maintain, because every replica must be kept consistent."),
+T("Cloud scalability means dynamically growing or shrinking the number or size of servers according to demand.",true,"That is the definition of cloud scalability (elasticity)."),
+T("Hadoop is used for distributed storage and batch processing, while Kafka is used for real-time streaming.",true,"Hadoop = storage + batch, Spark = in-memory processing, Kafka = real-time streaming, Hive/Pig = querying."),
+T("Inferential statistics only describes and organises the data we already have.",false,"That is descriptive statistics. Inferential statistics uses a small sample to draw conclusions about a larger population."),
+T("The median is the most frequent value in a dataset.",false,"The most frequent value is the mode. The median is the middle value of the sorted data."),
+T("In a positively (right) skewed distribution the mean is greater than the median.",true,"Right skew pulls the mean toward the long right tail, so mean > median. In a symmetrical distribution mean = median."),
+T("The Interquartile Range (IQR) is Q3 − Q1 and is less sensitive to outliers than the range.",true,"IQR uses the 25th and 75th percentiles, so extreme values hardly affect it."),
+T("Standard deviation is the square of the variance.",false,"Standard deviation is the SQUARE ROOT of the variance (variance = σ², standard deviation = σ)."),
+M("Which 'V' describes the speed at which data is generated and processed?",["Volume","Velocity","Variety","Veracity"],1,"Velocity = speed of data generation, collection and processing (e.g. Google handles billions of queries per day)."),
+M("Which of the following is an example of semi-structured data?",["MySQL table","JPEG photo","JSON file","MP4 video"],2,"JSON is semi-structured (key-value pairs, no rigid schema). MySQL is structured; photos and videos are unstructured."),
+M("Which technology is mainly used for in-memory fast data processing?",["Apache Spark","Apache Hive","Hadoop HDFS","Apache Kafka"],0,"Apache Spark processes data in memory. HDFS stores, Hive queries, Kafka streams."),
+M("The five steps of the data science workflow are, in order:",["Collection → Analysis → Cleaning → Visualization → Decision","Collection → Cleaning → Analysis → Visualization → Decision-making","Cleaning → Collection → Analysis → Decision → Visualization","Collection → Visualization → Cleaning → Analysis → Decision"],1,"Data Collection → Data Cleaning → Data Analysis → Data Visualization → Decision-Making."),
+M("A dataset has two values that appear equally most often. It is called:",["Unimodal","Bimodal","Trimodal","Symmetrical"],1,"Unimodal = 1 mode, Bimodal = 2, Trimodal = 3, Multimodal = 4 or more."),
+]},
+
+{id:8,title:"Scaling, Replication, Partitioning & HDFS/MapReduce",icon:"🗄️",qs:[
+T("Vertical scaling means adding more machines to the system.",false,"That is horizontal scaling (scaling out). Vertical scaling (scaling up) upgrades a single machine: CPU, RAM, disk."),
+T("Vertical scaling has a single point of failure and restarts cause downtime.",true,"One machine means low fault tolerance. Horizontal scaling gives redundancy."),
+T("Horizontal scaling has higher latency than vertical scaling because of network communication between nodes.",true,"Vertical = single machine, lower latency. Horizontal = distributed, so network hops add latency."),
+T("Horizontal scaling is simple to implement and needs no code changes.",false,"That describes vertical scaling. Horizontal scaling needs a distributed architecture, orchestration and consistency handling."),
+T("Sharding is a special case of horizontal partitioning where the row partitions are distributed across multiple machines.",true,"Sharding = horizontal partitioning + distribution across machines for scalability and fault tolerance."),
+T("Vertical partitioning divides a table by rows.",false,"Vertical partitioning divides a table by COLUMNS (attributes). Horizontal partitioning divides it by rows."),
+T("Hash-based partitioning is good for range queries.",false,"Hashing scatters keys uniformly, which is poor for range queries. Range partitioning is the one that serves range queries well."),
+T("Range partitioning can suffer from data skew and hotspots.",true,"If most values fall in one range (e.g. recent dates) that partition is overloaded."),
+T("Round-robin partitioning distributes records cyclically without using any key, so lookups by key are inefficient.",true,"It gives near-uniform distribution and suits write-heavy loads, but there is no data locality, so lookups and range queries are slow."),
+T("Rehashing is a drawback of hash-based partitioning when the number of servers changes.",true,"Changing the number of nodes changes the hash mapping, so data must be redistributed."),
+T("In synchronous replication the leader confirms the write immediately without waiting for followers.",false,"That is ASYNCHRONOUS replication. Synchronous waits for ACKs from followers: strict consistency, no data loss, but high write latency."),
+T("Asynchronous replication gives fast writes but risks data loss and eventual consistency.",true,"If the leader fails before followers receive the update, that data can be lost."),
+T("In semi-synchronous replication at least one backup node confirms the write.",true,"It is a compromise between synchronous and asynchronous replication."),
+T("In single-leader replication, all writes go to the leader, which avoids write conflicts, while followers serve reads.",true,"One writer means no write conflicts. Followers replicate and serve read traffic."),
+T("Multi-leader replication does not need any conflict resolution.",false,"Several nodes accept writes, so conflicts must be resolved: Last Write Wins, CRDTs, Operational Transformation or application logic."),
+T("Leaderless replication relies on quorum (voting) for reads and writes.",true,"Any node can serve reads/writes; quorum is used. It gives high availability but has complex consistency and replication lag."),
+T("A leader failure in single-leader replication is detected using heartbeat monitoring.",true,"After detection a new leader is promoted manually or through automatic election (e.g. Raft)."),
+T("Log-based replication (CDC) copies the entire dataset every time.",false,"Full replication copies everything. Log-based / Change Data Capture streams the database change logs in real time."),
+T("HDFS is the open-source implementation of the Google File System (GFS).",true,"Both use a master-slave design: NameNode/Master stores metadata, DataNodes/Chunk servers store the blocks."),
+T("In HDFS the NameNode stores the data blocks and the DataNodes store the metadata.",false,"Reversed. The NameNode (master) stores metadata; DataNodes (chunk servers) store the actual data blocks."),
+T("In MapReduce the stages are Map, then Shuffle/Sort, then Reduce.",true,"Map processes input splits in parallel, shuffle groups intermediate key-values, reduce aggregates and writes results to HDFS."),
+M("Which partitioning method applies a function to a key to spread data uniformly?",["Range partitioning","Round-robin partitioning","Hash-based partitioning","Vertical partitioning"],2,"Hash-based partitioning maps keys randomly but uniformly, reducing hotspots (but poor for range queries)."),
+M("Which are the four objectives of database replication?",["Latency, throughput, availability, durability","Speed, security, cost, size","Sharding, hashing, indexing, caching","Consistency, partitioning, locking, logging"],0,"Reduce latency, increase throughput, improve availability (failover) and enhance durability (disaster recovery)."),
+]},
+
+{id:9,title:"Load Balancing",icon:"⚖️",qs:[
+T("Load balancing is the method of distributing network traffic equally across a pool of application resources.",true,"That is the definition of load balancing: no single server gets overloaded.",1),
+T("Load balancers allow for application server maintenance and upgrades to be performed without application downtime.",true,"Servers can be taken out of the pool while traffic goes to the others (zero-downtime maintenance).",1),
+T("Load balancers increase fault tolerance by automatically detecting server problems and redirecting client traffic.",true,"Health checks detect failed servers and traffic is rerouted to healthy ones.",1),
+T("Load balancers improve application performance by increasing response time and reducing network latency.",false,"They improve performance by REDUCING response time and network latency (e.g. routing to geographically closer or less busy servers).",1),
+T("Load balancers are a useful tool to deal with distributed denial of service attacks.",true,"They help mitigate DDoS by spreading and filtering traffic across servers.",1),
+T("The two main types of load balancing technology are hardware load balancer and software load balancer.",true,"Hardware = dedicated appliance. Software = flexible and cloud-compatible.",1),
+T("Software-based load balancers are generally more flexible and compatible with cloud computing environments.",true,"They scale up/down easily and run in the cloud, unlike rigid hardware appliances.",1),
+T("Software load balancers typically cost less to set up, manage and use over time.",true,"Hardware appliances have a high initial cost, rigid capacity and ongoing maintenance.",1),
+T("For a lot of websites a single load balancer sending requests to a single server works just fine.",true,"Small sites with low traffic do not need a pool of servers (as stated in the lecture).",1),
+T("Static load balancing algorithms work the same way regardless of the current state of the backend server.",true,"Static algorithms ignore server state/load (Round Robin, Random, IP hash, URL hash).",1),
+T("Dynamic load balancing algorithms require communication between the load balancers and servers.",true,"They monitor backend load/state, which needs communication and is more complex, but more efficient.",1),
+T("The least response time method is an example of a static load balancing algorithm.",false,"It is DYNAMIC: it uses live information about server response times. Static ones: Round Robin, Weighted RR, Random, Source IP Hash, URL Hash.",1),
+T("Round robin directs client requests to servers based on a rotating list.",true,"Requests are handed to servers one after another in a cycle.",1),
+T("The round robin algorithm changes the order of servers based on request type.",false,"Round robin simply rotates through the list in a fixed order; it does not look at the request type.",1),
+T("The round robin algorithm evenly balances the load between servers by considering their current CPU usage.",false,"Round robin ignores current CPU/load. It balances the number of requests (traffic), not the actual load.",1),
+T("Weighted Round Robin distributes requests based on a weighted score which can reflect a server's processing power.",true,"Higher weight = more requests. Weights can be manual (hard to maintain) or dynamic (e.g. based on latency).",1),
+T("The randomized load-balancing algorithm is suitable for servers with different specifications.",false,"Random works well only when servers have similar configurations.",1),
+T("The Least Connection algorithm sends new requests to the server with the least number of active connections.",true,"It handles variance in request cost and server power well; downside is calculation overhead on the load balancer.",1),
+T("Weighted Least Connections considers the relative capacity of servers along with the number of active connections.",true,"It combines active connection count with each server's capacity weight.",1),
+T("Source IP Hash generates a hash key by combining the source and destination IP addresses.",true,"It ensures application persistence: a dropped client reconnects to the same server.",1),
+T("URL hash algorithm is useful when load-balanced servers serve mostly unique content per server.",true,"Requests for the same URL always reach the server that holds/caches that content (e.g. payments server vs. code server).",1),
+T("Adding a request queue in the load balancer reduces dropped requests but increases latency for queued requests.",true,"This is the request-queue trade-off."),
+T("PEWMA tracks the latency of the last N requests, gives recent requests more weight, multiplies by open connections, and picks the lowest score.",true,"PEWMA = Peak Exponentially Weighted Moving Average, a dynamic algorithm."),
+T("Round Robin fails to balance load well when servers have different power or requests have different costs.",true,"It balances traffic, not load, so variance breaks it."),
+T("The Min-Min algorithm is suitable for very large-scale distributed systems.",false,"Min-Min (pick the smallest task, give it to the minimum-capacity server) is only suitable for small-scale distributed systems."),
+T("Source IP Hash and URL Hash are dynamic algorithms.",false,"Both are STATIC: they depend on a hash of IPs/URL, not on current server load."),
+M("Which algorithm should you pick to guarantee that a returning client reaches the same server?",["Least Connections","Source IP Hash","Random","PEWMA"],1,"Source IP Hash always maps the same client IP to the same server (application persistence)."),
+M("Which of these is a DYNAMIC load balancing algorithm?",["Round Robin","URL Hash","Weighted Least Connections","Random"],2,"Weighted Least Connections uses live connection counts. The others ignore server state."),
+M("Which is NOT one of the four core benefits of load balancing?",["Availability","Scalability","Data compression","Security"],2,"The four benefits are Application Availability, Scalability, Security and Performance."),
+M("Servers hold unique content (payments server, code server) and you want cache hits. Best algorithm?",["Round Robin","URL Hash","Least Response Time","Random"],1,"URL Hash sends each URL to the same server, maximising cache hits on content unique to that server."),
+]},
+
+{id:10,title:"Web Security & Sessions",icon:"🔐",qs:[
+T("OWASP is a non-profit organization focused on improving software security.",true,"The Open Web Application Security Project publishes the OWASP Top 10 critical web risks.",1),
+T("Injection attacks exploit the syntax of the targeted interpreter by sending text that is interpreted as a command or code.",true,"E.g. ' OR '1'='1 gets interpreted by the SQL interpreter as part of the query.",1),
+T("Using string concatenation to build a SQL query with user input is a safe method to prevent SQL Injection.",false,"Concatenation is exactly what makes SQL injection possible. Use prepared statements / parameterized queries.",1),
+T("Prepared Statements and Parameterized Queries prevent SQL injection by treating user input as literal values, not executable code.",true,"The query structure is fixed first; the input is only ever bound as data.",1),
+T("Whitelisting input validation stores a list of dangerous characters and checks that given data does not contain 'known bad' content.",false,"That describes BLACKLISTING. Whitelisting checks data against 'known good' rules, which is the recommended approach.",1),
+T("For web application security, input validation must always be done on the client-side.",false,"Validation must be done SERVER-side; client-side checks can be bypassed (client-side may be added only for usability).",1),
+T("Broken Authentication and Session Management flaws can allow an attacker to impersonate users.",true,"Compromised passwords, session IDs or tokens let the attacker assume the victim's identity.",1),
+T("Sending passwords and session IDs over unencrypted connections is a recommended security practice.",false,"They must be encrypted in transit (HTTPS/TLS); otherwise they can be sniffed.",1),
+T("A web session ID is unique to a specific visitor and typically remains the same through multiple web sessions.",false,"A session ID is unique to one VISIT. A cookie ID is what is unique to a visitor across multiple sessions.",1),
+T("In client-side session management, session data is stored on the client's browser, usually using cookies.",true,"Client-side options: cookies, hidden form fields, browser storage. Good for non-sensitive data.",1),
+T("In-memory storage for server-side session management is highly scalable and reliable because it cannot be lost if the server crashes.",false,"In-memory sessions ARE lost if the server crashes or restarts, and they consume server memory, so they scale poorly.",1),
+T("URL rewriting is a server-side session management technique that stores the session identifier in the URL.",true,"Server-side techniques: URL rewriting, HTTP headers, in-memory storage and database storage.",1),
+T("Cross-Site Scripting (XSS) attacks involve attackers injecting malicious code, usually client-side scripts, into web applications.",true,"The script runs in the victim's browser and can steal cookies/sessions, phish, or log keystrokes.",1),
+T("A Non-Persistent XSS attack is more dangerous than a Persistent XSS attack because the user has no means of defending himself.",false,"Persistent (stored) XSS is more dangerous: it is saved on the server and hits every visitor, with no click on a crafted link needed.",1),
+T("A common XSS mitigation is to encode output to prevent script execution.",true,"HTML-entity encoding (e.g. < becomes &lt;) makes the browser show the text instead of running it.",1),
+T("The Same-Origin Policy is a security principle that allows a script loaded from one origin to interact freely with a resource from any other origin.",false,"SOP RESTRICTS scripts from one origin from accessing resources of another. Same origin = same protocol, port and host.",1),
+T("Insecure Direct Object References attacks occur when an authorized user changes a parameter value to access an unauthorized object.",true,"E.g. ?acct=6065 changed to ?acct=6066 to see another user's account.",1),
+T("One way to avoid Insecure Direct Object References is to replace them with a temporary mapping value like 1, 2 or 3.",true,"An Access Reference Map hides the real object IDs. Also validate format, authorization and access mode.",1),
+T("Cross-Site Request Forgery (CSRF) forces a logged-on victim's browser to send a pre-authenticated request to a vulnerable application.",true,"E.g. a hidden <img> tag triggers a request with the victim's cookies/session.",1),
+T("XSS attacks can facilitate CSRF attacks using 'Link Injection'.",true,"XSS lets the attacker inject links/requests that perform CSRF actions, so eliminating XSS is part of CSRF defence.",1),
+T("For sensitive requests the recommended HTTP method to use is GET to keep parameters visible in the URL for auditing.",false,"Use POST for sensitive/state-changing actions. GET parameters end up in server logs, browser history and referrers.",1),
+T("Clickjacking can trick a user into clicking an element that is invisible or disguised as a different element, leading to unintended actions.",true,"A hidden/transparent <iframe> (low opacity, high z-index) is placed over a legitimate-looking page.",1),
+T("Frame-busting scripts, such as 'if (top != self) top.location = self.location;', are used to defend against clickjacking.",true,"They detect that the page is inside a frame and break out of it."),
+T("MD5, SHA1 and DES are recommended for secure cryptographic storage.",false,"They are weak/obsolete (A7). Use SHA-256, AES and RSA instead."),
+T("Credential stuffing is automated injection of breached username/password pairs across websites.",true,"It is a subset of brute force that exploits password reuse."),
+T("Failure to restrict URL access happens when links are only hidden instead of enforcing access control.",true,"Attackers guess URLs such as /admin/getAccounts. Enforce authentication and role-based permissions server-side."),
+T("A Cookie ID is unique to a visitor across multiple sessions, whereas a Session ID is unique to one visit.",true,"This is the distinction stated in the lecture."),
+T("Counter-based session token generation is a secure technique because the values are sequential.",false,"Sequential values are PREDICTABLE, hence insecure. Prefer hash functions, digital signatures, UUIDs or cryptographic random generators."),
+M("Which OWASP risk is mitigated mainly by prepared statements?",["XSS","SQL Injection","CSRF","Clickjacking"],1,"Prepared/parameterized queries keep user input as data, preventing SQL injection."),
+M("Two URLs have the same origin only if they share:",["Protocol, port and host","Host only","Protocol and path","Domain and cookies"],0,"Same-Origin Policy: identical protocol, port and host."),
+M("Which mechanism lets a server safely allow cross-domain requests?",["CORS headers such as Access-Control-Allow-Origin","Frame busting","Blacklisting","URL rewriting"],0,"CORS uses special HTTP response headers to relax the Same-Origin Policy in a controlled way."),
+M("Which is the best defence against CSRF?",["Anti-CSRF secret tokens in hidden fields","Using GET requests","Client-side validation","Encoding output only"],0,"Secret per-session tokens (in hidden fields, not URLs), plus POST for state-changing actions and no XSS."),
+M("Which of the following is a SERVER-side session management technique?",["Cookies","Hidden form fields","Database storage","Browser storage"],2,"Server-side: URL rewriting, HTTP headers, in-memory and database storage. The others are client-side."),
+]},
+
+{id:11,title:"Performance Testing & JMeter",icon:"🚀",qs:[
+T("Performance testing assesses how fast operations are performed by a system under a certain load.",true,"This is the basic definition of performance testing.",1),
+T("Processor Usage is defined as the amount of physical memory available to processes on a computer.",false,"Processor usage is how busy the CPU is (percentage of time executing work). Available memory is a different counter.",1),
+T("Disk queue length represents the average number of read and write requests queued for the selected disk during a time interval.",true,"A persistently high queue indicates a disk bottleneck.",1),
+T("Throughput is the time from when a user enters a request until the first character of the response is received.",false,"That describes response time / latency. Throughput is the RATE of work completed (requests, bytes or transactions per second).",1),
+T("Throughput is a measure of how many units of information a system can process per second.",true,"Higher throughput is better.",1),
+T("IOPS stands for Input/Output operations completed per second and is a throughput-oriented metric.",true,"Mainly used for network and block devices.",1),
+T("Capacity-based utilization greater than or equal to 100% indicates resource saturation.",true,"Saturation = work is queued because the resource cannot accept more; it raises latency and response time.",1),
+T("The resource that limits performance is referred to as the bottleneck.",true,"Finding and fixing the bottleneck is the key to improving overall performance.",1),
+T("Memory leaks occur when objects that are no longer required are still retained in memory.",true,"They gradually exhaust memory; 'private bytes' is monitored to detect them. This is a stability issue.",1),
+T("Spike testing checks the maximum number of users the application can handle before it crashes.",false,"That is stress testing. Spike testing checks the reaction to sudden, large spikes in user load.",1),
+T("Volume testing monitors the software system's behavior when a large amount of data is populated in a database.",true,"It tests performance under different database sizes.",1),
+T("JMeter is a Java desktop application with a graphical interface that can run on any environment with a Java virtual machine.",true,"It is 100% pure Java, open source, platform-independent and multi-threaded.",1),
+T("Stress Testing aims to find the minimum load a web server can handle before it produces errors.",false,"Stress testing pushes the load beyond capacity to find the MAXIMUM load the server can handle / the breaking point.",1),
+T("JMeter is a licensed tool which requires complex scripting in C for configuring its elements.",false,"That describes HP LoadRunner. JMeter is free and open source, and scripting is not essential.",1),
+T("The Ramp-Up Period specifies how long JMeter should delay before starting the next user thread.",true,"Delay between starting users = Ramp-Up period / number of users.",1),
+T("Response time equals latency plus service time.",true,"Latency is the waiting time (queue, DNS, TCP connect); service time is the time spent actually doing the job."),
+T("A resource at 100% time-based utilization is always saturated.",false,"Time-based 100% busy does NOT always mean saturation. Saturation means capacity-based utilization ≥ 100% with queued work."),
+T("A network output queue length greater than 2 suggests a bottleneck.",true,"It is one of the other monitored parameters, along with hard page faults and hit ratios."),
+T("Load testing models expected usage by simulating multiple concurrent users.",true,"Stress testing goes beyond expected load; spike testing applies sudden surges."),
+T("The three minimum components of a JMeter test plan are Thread Group, Sampler and Listener.",true,"Thread Group = users, Sampler (e.g. HTTP Request) = what to send, Listener = view results."),
+T("In JMeter, one thread in the Thread Group simulates one user.",true,"Number of Threads = concurrent users; Loop Count = how many times each user repeats the test."),
+T("In JMeter Graph Results, throughput (green) is the most important parameter and a higher value is better.",true,"Deviation (red) is better when smaller. Black = samples, blue = average, purple = median."),
+T("JMeter requires installation with an installer and needs no JDK.",false,"JMeter needs JDK 8+ and requires no installation: just run jmeter.bat."),
+T("Stability is the ability to perform over a long time and recover from exceptional situations.",true,"Scalability, in contrast, is how performance changes with increasing load."),
+M("Which JMeter component is used to view test results?",["Thread Group","Sampler","Listener","Timer"],2,"Listeners (View Results Tree, Graph Results, Summary Report) show the results."),
+M("100 users, ramp-up period 50 seconds. How often does a new user start?",["Every 0.5 seconds","Every 2 seconds","Every 5 seconds","All at once"],0,"Delay = Ramp-Up / Users = 50 / 100 = 0.5 seconds."),
+M("Which test type pushes load beyond capacity to find the breaking point?",["Load test","Stress test","Volume test","Spike test"],1,"Stress testing finds the maximum load a server can handle before failing."),
+M("Which is an advantage of JMeter over HP LoadRunner?",["Free, open source and cross-platform","Needs complex C scripting","Limited load capacity","Windows/Linux only"],0,"JMeter is free, cross-platform, standalone and has no fixed load limit; LoadRunner is costly and licensed."),
+]},
+
+{id:12,title:"P2P File Sharing & Streaming",icon:"🔗",qs:[
+T("In P2P file sharing, peers share files directly without a central server processing requests.",true,"They communicate directly over TCP/UDP; P2P middleware helps with scalability, load balancing and neighbour optimisation."),
+T("In Napster, files are stored on the central server.",false,"The central server stores only an INDEX (who has what). Files are downloaded directly from peers."),
+T("Napster's search scope is O(1), but the server maintains O(N) state and is a single point of failure.",true,"One lookup at the server, but the server is a bottleneck and a single point of failure."),
+T("Gnutella uses a central index server for searching.",false,"Gnutella is fully distributed: peers flood queries to their neighbours."),
+T("In Gnutella a Query Hit travels back along the reverse path of the query.",true,"The query is flooded over TCP; hits return on the reverse path."),
+T("Gnutella has O(N) search scope and unbounded search time.",true,"Fixes: limit the hop depth (TTL) or use random walks."),
+T("Kazaa is a hybrid of Napster and Gnutella that uses Supernodes.",true,"Powerful peers become supernodes that index their child peers, and queries are flooded only among supernodes."),
+T("Kazaa gives strong guarantees on search scope and search time.",false,"Even with supernodes, Kazaa still has no real guarantees on search scope or time."),
+T("Kazaa exploits node heterogeneity (bandwidth and CPU).",true,"More capable peers act as supernodes, which limits the scope of flooding."),
+T("In client-server streaming, server bandwidth must grow with the number of viewers, especially in flash crowds.",true,"P2P streaming lets viewers contribute upload bandwidth, so capacity grows with demand."),
+T("In P2P streaming, more viewers means more total shared bandwidth.",true,"Each participating peer contributes its upload (out-band) bandwidth."),
+T("A chunk is a small discrete segment of audio/video, usually a few seconds long.",true,"Chunks are played sequentially, enabling buffering, adaptive bitrate streaming and seamless transitions."),
+T("Chunks are encapsulated in containers such as .mp4, .ts and .webm.",true,"These containers hold the media segments."),
+T("In a single multicast tree, leaf peers use a lot of their outgoing bandwidth.",false,"Leaves do not use their outgoing bandwidth at all, which wastes capacity. Multiple trees solve this."),
+T("In multiple-tree streaming, each peer is an internal node in only one tree and a leaf in all the others.",true,"Video chunks are striped across the trees (no duplicate data), so every peer contributes upload bandwidth."),
+T("When a node leaves a single multicast tree, its orphaned children can contact the source or their grandparent to rejoin.",true,"Packets can be lost during recovery, and finding an unsaturated parent can be slow."),
+T("Gossip protocols have each node periodically send messages to a random subset of nodes.",true,"With high probability, the whole system eventually receives the message."),
+T("PPLive is a P2P IPTV system that uses gossip-based peer management and data-driven streaming over TCP.",true,"Flow: contact channel server → get peer list → exchange chunks → the TV Engine reassembles and buffers chunks for the media player."),
+T("PPLive uses only UDP and a centralized tree for streaming.",false,"PPLive uses TCP for both signalling and video, with a data-driven (mesh) approach and gossip-based peer discovery."),
+T("P2P middleware helps with global scalability, load balancing and local neighbour optimisation.",true,"It simplifies access to distributed resources."),
+M("Which architecture uses query flooding with no central server?",["Napster","Gnutella","Kazaa supernodes only","Client-server"],1,"Gnutella floods queries to neighbours in a fully decentralised network."),
+M("Which design fixes the 'leaf nodes waste bandwidth' problem of single trees?",["Multiple trees","Napster index","Bigger servers","Random walk"],0,"With multiple trees every peer is internal in one tree and a leaf in the others, so upload capacity is used."),
+M("What is the main problem of pure server streaming?",["Server bandwidth must scale with demand","It cannot use TCP","It needs chunks","It requires gossip"],0,"Flash crowds overload the server, so server bandwidth and server count must keep growing."),
+M("Which one is NOT a cost of Napster's design?",["Single point of failure","Server bottleneck","Unbounded search time","O(N) state at the server"],2,"Unbounded search time is a Gnutella problem. Napster search is O(1), but the server is a bottleneck and a single point of failure."),
+]},
+
+{id:13,title:"P2P Architectures for MMOGs",icon:"🎮",qs:[
+T("The four main challenges of MMOGs are scalability, consistency, security and fast response time.",true,"Thousands of simultaneous players must be supported while keeping the game state consistent, secure and responsive."),
+T("Immutable objects such as terrain never change and are installed offline.",true,"The four object types: immutable objects, characters/avatars, mutable objects (weapons, food, tools) and NPCs/bots."),
+T("NPCs (bots) are controlled by players.",false,"Characters/avatars are player-controlled. NPCs/bots are controlled by AI."),
+T("Updating your own position is a player-object interaction.",false,"That is a player update (affects only the player). Picking up a health pack is player-object; attacking another player is player-player."),
+T("MMOGs use primary-copy replication: one authoritative primary copy and several secondary copies.",true,"Updates are executed on the primary copy and propagated to the replicas."),
+T("Latency is the delay between an update executed at the primary copy and the replica receiving it.",true,"Strategy games (RTS/RPG) tolerate higher latency than first-person shooters (FPS)."),
+T("FPS games have higher tolerance for latency than RTS/RPG games.",false,"FPS needs the highest responsiveness, i.e. the LOWEST latency tolerance."),
+T("Bucket synchronization (local lag) deliberately delays local event execution so slower clients can catch up.",true,"It helps fairness and consistency between players with different network latencies."),
+T("Bandwidth requirements depend on average message size, update rate and number of recipients.",true,"Interest management reduces the number of recipients."),
+T("Interest management ensures that each client receives only replicas of relevant objects.",true,"It uses Area-of-Interest (AOI) and zoning to cut unnecessary traffic, which is crucial for scalability."),
+T("If a zone is too small, there are too many irrelevant objects in it.",false,"Too LARGE a zone contains too many irrelevant objects. Too SMALL a zone makes multi-zone management complex."),
+T("In the client-server architecture, a single server holds all master copies and executes all interactions.",true,"Pros: simplicity, easy management, consistency control. Cons: scalability, fault tolerance, cost."),
+T("The client-server architecture has excellent scalability.",false,"Scalability is one of its main drawbacks (the server is a bottleneck), along with fault tolerance and cost."),
+T("In the multi-server architecture, 'shards' are separate complete game worlds on different servers.",true,"The other option is regions: one world split into regions, each handled by a server. Shards isolate players from each other."),
+T("In a P2P MMOG every node acts as both client and server.",true,"Pros: scalability and cost. Cons: harder to develop, consistency control and cheating."),
+T("Cheating is the major reason game publishers avoid P2P architectures.",true,"There is no trusted central authority to validate updates."),
+T("Escaping means intentionally disconnecting before an imminent loss is recorded.",true,"One of the five cheating categories."),
+T("In look-ahead (time) cheating, a player delays their own updates so they can act based on others' updates.",true,"Sending fake past timestamps is also time cheating."),
+T("A replay cheat means flooding the server with requests to cause lag.",false,"That is network flooding (DoS/DDoS). A replay cheat re-sends previously captured signed/encrypted updates (e.g. replaying a health loss)."),
+T("Interrupting information dissemination means delaying, dropping or corrupting updates to confuse other players.",true,"The five categories: interrupting dissemination, escaping, time cheating, network flooding, replay."),
+T("Publish/Subscribe is an asynchronous messaging model where publishers send to a topic and all subscribers receive it.",true,"It is implemented over multicast (direct communication, multicast trees, with NAT and firewall issues)."),
+M("Which architecture has the BEST scalability and cost, but the worst cheating problem?",["Client-Server","Multi-Server","Peer-to-Peer","Shards"],2,"P2P offers ++ scalability and ++ cost, but is harder to develop and has consistency control and cheating issues."),
+M("A player picks up a health pack. This is a:",["Player update","Player-object interaction","Player-player interaction","NPC update"],1,"Player updates affect only the player, player-object involves objects, player-player involves another player."),
+M("Which are the three bandwidth factors in an MMOG?",["Message size, update rate, number of recipients","CPU, RAM, disk","Latency, jitter, loss","Zones, shards, regions"],0,"Average message size, update rate and number of recipients (active players)."),
+M("Which cheating type exploits sending fake past timestamps?",["Escaping","Replay cheat","Time cheating","Network flooding"],2,"Time (look-ahead) cheating: delaying updates or faking timestamps to gain an advantage."),
+]},
+
+{id:14,title:"Search Engines",icon:"🔍",qs:[
+T("A search engine is a tool that allows users to search for information on the Internet using Keyword Searching Algorithms.",true,"Users enter keywords and the engine returns relevant pages.",1),
+T("The three primary steps in how a search engine works are Web Crawling, Indexing and Ranking Algorithms.",true,"Crawl the web, index the content, then rank pages in the SERP by relevance and quality.",1),
+T("Web crawlers are automated programs, often called spiders or bots, that systematically scan websites for information.",true,"E.g. Googlebot, Slurp and msnbot. They follow links from page to page.",1),
+T("Ranking algorithms use factors such as keyword relevance, page quality and user engagement to determine search result order.",true,"Ranking orders pages in the search engine results page (SERP).",1),
+T("Link Analysis is an indexing technique that forms the foundation of algorithms like Google's PageRank.",true,"Keyword analysis is the basis of TF-IDF. The 5 techniques: link, keyword, content analysis, social signals, parsed data thrusting.",1),
+T("In web crawling, Breadth First Search is implemented with a Stack data structure (LIFO).",false,"BFS uses a QUEUE (FIFO). A stack (LIFO) is used by DFS.",1),
+T("In web crawling, Breadth First Search is implemented with a Queue data structure (FIFO).",true,"BFS follows shortest paths and stays close to the good seed pages.",1),
+T("In web crawling, Depth First Search tends to keep the crawler close to the starting top-level good pages.",false,"That is BFS. DFS wanders away from the seeds and gets 'lost in cyberspace'.",1),
+T("An Inverted Index is a data structure that maps keywords to the documents or web pages in which they appear.",true,"It maps terms to document IDs, instead of documents to words, which makes retrieval fast.",1),
+T("A Record-level inverted index tells you which documents contain the search term but not the exact position.",true,"E.g. {0, 1}.",1),
+T("A Fully Inverted Index tells you the document a term is contained in and its exact position inside that file.",true,"E.g. {(0,0), (1,3)}: document and word position.",1),
+T("The TF-IDF algorithm assigns weights to terms based on their frequency in a document and their rarity across the entire document collection.",true,"W = tf × log(N / df): high if frequent in the document and rare in the collection.",1),
+T("The Boolean Retrieval Model uses Boolean operators like AND, OR and NOT to combine keywords in search queries.",true,"Documents either match the Boolean expression or not (no ranking).",1),
+T("In the Vector Space Model documents and queries are represented as vectors in a multi-dimensional space.",true,"Built from the Document-Term Matrix with TF-IDF; relevance is measured by cosine similarity.",1),
+T("PageRank evaluates the importance of web pages based on the number and quality of links pointing to them.",true,"Inbound links from important pages count more.",1),
+T("Autocomplete suggests possible query completions based on partial user input but does not enhance the user experience.",false,"Autocomplete DOES enhance the user experience: it saves typing and helps users formulate queries (using tries and n-gram models).",1),
+T("The Robots Exclusion Standard is a security layer that malicious bots cannot bypass.",false,"robots.txt is only a polite request (User-agent / Disallow). Malicious bots ignore it, so it is not security.",1),
+T("In robots.txt, 'Disallow: /' blocks all paths for the specified user-agent.",true,"An empty Disallow allows everything; 'User-agent: *' targets all bots."),
+T("A basic sequential crawler starts with a frontier of seed URLs, fetches a page, extracts URLs, and adds them to the frontier.",true,"Then it stores the page in the repository and repeats until a stop criterion."),
+T("Multithreading in crawlers overlaps DNS, connection and download delays.",true,"Fetching many pages concurrently hides these waiting times."),
+T("Cosine similarity values range from −1 (dissimilar) to 1 (identical), and higher values are ranked higher.",true,"It is cos θ between the document vector and the query vector."),
+T("In the PageRank formula, d is the damping factor and L(B) is the number of outbound links on page B.",true,"PR(A) = (1−d)/N + d(PR(B)/L(B) + PR(C)/L(C) + …)."),
+T("The Damerau-Levenshtein distance counts insertions, deletions, substitutions and transpositions.",true,"It is the minimum number of such single-character operations to turn one word into another."),
+T("Soundex is a phonetic algorithm: it replaces consonants by digits and keeps the first letter.",true,"Steps include: keep first letter, replace vowels/h/w/y with hyphens, map consonants to digits, remove adjacent duplicates, delete hyphens, keep 3 digits (pad with zeros)."),
+T("In Soundex, the letters b, f, p and v are all mapped to the digit 1.",true,"Mapping: 1: b,f,p,v | 2: c,g,j,k,q,s,x,z | 3: d,t | 4: l | 5: m,n | 6: r."),
+T("Parallel search by divide and conquer has the steps Divide, Conquer and Combine.",true,"Binary search is the example given."),
+M("Which index structure maps terms to document IDs?",["Forward index","Inverted index","Hash table of URLs","B-tree of pages"],1,"The inverted (reverse) index maps keywords → documents, enabling fast retrieval."),
+M("Which data structure is used for autocomplete?",["Trie","Stack","Queue","Heap"],0,"Tries (and n-gram models) predict completions of partial queries."),
+M("Which ranking model measures relevance with cosine similarity?",["Boolean model","Vector Space Model","PageRank","Soundex"],1,"VSM represents documents and queries as vectors; cosine similarity ranks them."),
+M("Which crawling strategy uses a FIFO queue and stays close to good seed pages?",["Depth-first","Breadth-first","Random walk","Hill climbing"],1,"BFS uses a queue and finds pages along the shortest paths from the seeds."),
+]},
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+let cur=LECTURES[0].id, filt={exam:false,type:0,todo:false}, order={}, state={};
+const TYPES=['All types','True/False only','MCQ only'];
+try{state=JSON.parse(localStorage.getItem('dsquiz')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dsquiz',JSON.stringify(state))}catch(e){}};
+try{if(localStorage.getItem('dstheme')==='d')document.body.classList.add('dark')}catch(e){}
+
+// give every question a stable id and, for MCQ, a stable option order
+LECTURES.forEach(L=>L.qs.forEach((q,i)=>{q.id=L.id+'-'+i;q.lec=L.id;q.n=i+1}));
+const lec=id=>LECTURES.find(l=>l.id===id);
+const ans=q=>state[q.id];               // true/false => TF pick ; number => MCQ pick
+const isDone=q=>ans(q)!==undefined;
+const isRight=q=>q.t==='tf'?ans(q)===q.a:ans(q)===q.a;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function stats(L){const d=L.qs.filter(isDone);return{total:L.qs.length,done:d.length,ok:d.filter(isRight).length}}
+
+function renderTabs(){
+  $('#tabs').innerHTML=LECTURES.map(L=>{const s=stats(L);
+    return `<button class="tab ${L.id===cur?'active':''}" data-id="${L.id}">${L.icon} Lec ${String(L.id).padStart(2,'0')} <small>${s.done}/${s.total}</small></button>`}).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.id;render()});
+}
+function header(){
+  const L=lec(cur),s=stats(L);
+  $('#ltitle').textContent=`Lecture ${String(L.id).padStart(2,'0')} — ${L.title}`;
+  $('#sdone').textContent=`Answered ${s.done}/${s.total}`;
+  $('#sok').textContent=`✔ ${s.ok}`;$('#sbad').textContent=`✘ ${s.done-s.ok}`;
+  $('#prog').style.width=(s.done/s.total*100)+'%';
+  $('#fExam').classList.toggle('on',filt.exam);
+  $('#fTodo').classList.toggle('on',filt.todo);
+  $('#fType').textContent=TYPES[filt.type];$('#fType').classList.toggle('on',filt.type>0);
+}
+function feedback(q){
+  const r=isRight(q);
+  let head;
+  if(q.t==='tf') head=r?`✅ True — Correct!`:`❌ Wrong. The correct answer is: ${q.a?'TRUE':'FALSE'}`;
+  else head=r?`✅ Correct!`:`❌ Wrong. The correct answer is: ${q.o[q.a]}`;
+  if(q.t==='tf'&&r) head=`✅ Correct! The statement is ${q.a?'TRUE':'FALSE'}.`;
+  return `<div class="fb ${r?'ok':'no'}"><b class="v">${head}</b>${q.e}</div>`;
+}
+function qHTML(q,idx){
+  const done=isDone(q),a=ans(q);
+  let opts;
+  if(q.t==='tf'){
+    const cls=v=>!done?'':(v===q.a?'correct':(v===a?'incorrect':''));
+    opts=`<div class="opts tf"><button class="opt ${cls(true)}" data-v="true" ${done?'disabled':''}>✔ True</button><button class="opt ${cls(false)}" data-v="false" ${done?'disabled':''}>✘ False</button></div>`;
+  }else{
+    const ord=order[q.id]||(order[q.id]=shuffle(q.o.map((_,i)=>i)));
+    opts=`<div class="opts">`+ord.map((oi,k)=>{
+      const c=!done?'':(oi===q.a?'correct':(oi===a?'incorrect':''));
+      return `<button class="opt ${c}" data-v="${oi}" ${done?'disabled':''}>${'ABCD'[k]}. ${q.o[oi]}</button>`}).join('')+`</div>`;
+  }
+  return `<div class="q ${done?(isRight(q)?'right':'wrong'):''}" data-id="${q.id}">
+    <div class="qh"><span class="badge">Q${q.n}</span><span class="badge">${q.t==='tf'?'True / False':'MCQ'}</span>${q.x?'<span class="badge exam">⭐ Last year\'s exam</span>':''}</div>
+    <p class="qt">${q.q}</p>${opts}${done?feedback(q):''}</div>`;
+}
+function render(){
+  renderTabs();header();
+  const L=lec(cur);
+  let qs=L.qs.filter(q=>(!filt.exam||q.x)&&(filt.type===0||(filt.type===1?q.t==='tf':q.t==='mcq'))&&(!filt.todo||!isDone(q)));
+  if(order['__'+cur])qs=order['__'+cur].map(id=>qs.find(q=>q.id===id)).filter(Boolean).concat(qs.filter(q=>!order['__'+cur].includes(q.id)));
+  let h=qs.length?qs.map(qHTML).join(''):`<div class="panel empty">No questions match the current filter.</div>`;
+  const s=stats(L);
+  if(s.done===s.total){const p=Math.round(s.ok/s.total*100);
+    h+=`<div class="panel final"><h3>${p>=80?'🏆 Excellent!':p>=60?'👍 Good job!':'📚 Keep revising!'}</h3>Lecture score: <b>${s.ok}/${s.total}</b> (${p}%)</div>`}
+  $('#list').innerHTML=h;
+  document.querySelectorAll('.q .opt').forEach(b=>b.onclick=()=>{
+    const id=b.closest('.q').dataset.id,q=LECTURES.flatMap(l=>l.qs).find(x=>x.id===id);
+    if(isDone(q))return;
+    state[id]=q.t==='tf'?b.dataset.v==='true':+b.dataset.v;save();
+    // update only this card so the page doesn't jump
+    const card=b.closest('.q');card.outerHTML=qHTML(q);
+    const nc=document.querySelector(`.q[data-id="${id}"]`);
+    nc.querySelectorAll('.opt').forEach(()=>{});
+    renderTabs();header();
+    if(stats(lec(cur)).done===stats(lec(cur)).total)render();
+  });
+}
+$('#fExam').onclick=()=>{filt.exam=!filt.exam;render()};
+$('#fType').onclick=()=>{filt.type=(filt.type+1)%3;render()};
+$('#fTodo').onclick=()=>{filt.todo=!filt.todo;render()};
+$('#shuf').onclick=()=>{const L=lec(cur);order['__'+cur]=shuffle(L.qs.map(q=>q.id));L.qs.forEach(q=>delete order[q.id]);render()};
+$('#reset').onclick=()=>{if(!confirm('Reset all answers in this lecture?'))return;lec(cur).qs.forEach(q=>{delete state[q.id];delete order[q.id]});delete order['__'+cur];save();render();scrollTo(0,0)};
+$('#theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('dstheme',document.body.classList.contains('dark')?'d':'l')}catch(e){}};
+render();
+</script>
+</body></html>
